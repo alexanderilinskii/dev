@@ -20,14 +20,14 @@ sun = icon('<circle cx="12" cy="12" r="4"/><path d="M3 12H1m4.64-6.36L4.22 4.22M
 pixel = '<svg viewBox="0 0 15 15" fill="currentColor" aria-hidden="true">' + ''.join(
     f'<rect width="3" height="3" x="{i%3*6}" y="{i//3*6}" opacity="{a}"/>' for i,a in enumerate([.4,.7,1,.7,1,.4,1,.4,.7]))+'</svg>'
 
-def render(en):
+def render(lang, directory):
+    en = lang == 'en'
     def t(ru,eng):
         return eng if en else ru
-    lang = t('ru','en')
     first,last = t(('Александр','Ильинский'),('Alexander','Ilinskii'))
     name = first+' '+last
-    base = t('','../')
-    url = URL+t('','en/')
+    base = '../' if directory else ''
+    url = URL+t('ru/','')
     research = 'https://alexanderilinskii.github.io/research/'+t('','en/')
     summary = t('В Bizapps разрабатываю поиск по документам и рабочим чатам. Ещё я создал Planvane — планировщик, который превращает речь в задачи прямо на телефоне.',
                 'At Bizapps I build search across documents and team chats. I also created Planvane, a planner that turns speech into tasks right on your phone.')
@@ -39,8 +39,10 @@ def render(en):
               "knowsAbout":["Machine learning","Information retrieval","On-device AI","Natural language processing"]}
     def link(href, label, cls=''):
         return f'<a class="external {cls}" href="{href}">{label}{arrow}</a>'
-    def switch(l,href):
-        return f'<span aria-current="page">{l.upper()}</span>' if l==lang else f'<a href="{href}" hreflang="{l}" lang="{l}">{l.upper()}</a>'
+    def switch(l,href,label):
+        if l == lang:
+            return f'<span aria-current="page" lang="{l}">{l.upper()}</span>'
+        return f'<a href="{base}{href}" hreflang="{l}" lang="{l}" title="{label}">{l.upper()}</a>'
     social = link(GITHUB,'GitHub')+link(LINKEDIN,'LinkedIn')
     projects = t('Проекты','Work')
     experience = t('Опыт','Experience')
@@ -57,9 +59,9 @@ def render(en):
 <meta name="author" content="{name}">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="ru" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}en/">
-<link rel="alternate" hreflang="x-default" href="{URL}en/">
+<link rel="alternate" hreflang="ru" href="{URL}ru/">
+<link rel="alternate" hreflang="en" href="{URL}">
+<link rel="alternate" hreflang="x-default" href="{URL}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{summary}">
 <meta property="og:image" content="{URL}assets/portrait.jpg">
@@ -72,7 +74,7 @@ def render(en):
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 <script>try{{if(localStorage.getItem('dev-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch{{}}</script>
 <link rel="stylesheet" href="{base}assets/fonts/fonts.css">
-<link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/site.css?v=2">
 <script defer src="{base}assets/site.js"></script>
 </head>
 <body id="top">
@@ -83,7 +85,7 @@ def render(en):
     <a href="#work">{projects}</a><a href="#lab">{lab}</a><a href="#experience">{experience}</a>{link(research,science)}
   </nav>
   <div class="prefs">
-    <div class="langs">{switch('ru','../')}{switch('en','en/')}</div>
+    <div class="langs" role="group" aria-label="{t('Язык','Language')}">{switch('en','','English')}{switch('ru','ru/','Русский')}</div>
     <button id="theme" hidden aria-label="{t('Тёмная тема','Dark theme')}" aria-pressed="false">{moon}{sun}</button>
   </div>
 </header>
@@ -242,10 +244,11 @@ def render(en):
 </body>
 </html>
 """
-    output = ROOT/('en' if en else '')/'index.html'
+    output = ROOT/directory/'index.html'
     output.parent.mkdir(exist_ok=True)
     output.write_text(page,encoding='utf-8')
 
 if __name__ == '__main__':
-    render(False)
-    render(True)
+    render('en','')
+    render('ru','ru')
+    render('en','en')  # Keep previously shared English links and bookmarks working.

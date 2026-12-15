@@ -50,10 +50,12 @@ header { min-height: 86px; border-bottom: 1px solid var(--line); font-size: 15px
 nav { gap: clamp(20px,2.7vw,42px); margin-left: 5% }
 nav a { min-height: 44px }
 .prefs { gap: 20px }
-.langs { font: 500 14px/1.6 var(--mono); gap: 13px }
-.langs a { color: var(--muted); padding: 10px 1px }
+.langs { font: 500 13px/1 var(--mono); padding: 3px; border: 1px solid var(--line); border-radius: 24px }
+.langs > * { display: grid; place-items: center; width: 40px; height: 30px; border-radius: 20px }
+.langs a { color: var(--body); position: relative }
+.langs a::after { content: ''; position: absolute; inset: -7px 0 }
 .langs a:hover { color: var(--accent) }
-.langs span { border-bottom: 2px solid var(--hot); padding-top: 2px }
+.langs span { background: var(--ink); color: var(--paper) }
 #theme { position: relative; width: 42px; height: 42px; margin-right: -10px; justify-content: center }
 #theme:before { content: ''; position: absolute; left: -4px; height: 20px; width: 1px; background: var(--line) }
 #theme svg { width: 20px; height: 20px }
@@ -222,7 +224,8 @@ footer span { margin-right: auto }
   .logo span { width: 6px; height: 6px; margin-top: 13px }
   nav a[href="#experience"] { display: none }
   nav { gap: 14px }
-  .langs { font-size: 13px; gap: 9px }
+  .langs { font-size: 12px; padding: 2px }
+  .langs > * { width: 33px; height: 30px }
   .prefs { gap: 8px }
   #theme { width: 38px; margin-right: -9px }
   #theme:before { display: none }
