@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = "https://alexanderilinskii.github.io/dev/"
 GITHUB = "https://github.com/alexanderilinskii"
 TELEGRAM = "https://t.me/ilinskiii"
-LINKEDIN = "https://www.linkedin.com/in/alexandr-ilinskii-88a38a290"
+LINKEDIN = "https://www.linkedin.com/in/alexander-ilinskii/"
 
 def icon(path, cls=''):
     return f'<svg aria-hidden="true" class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
