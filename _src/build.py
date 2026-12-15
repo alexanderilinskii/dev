@@ -28,7 +28,7 @@ def render(lang, directory):
     name = first+' '+last
     base = '../' if directory else ''
     url = URL+t('ru/','')
-    research = 'https://alexanderilinskii.github.io/research/'+t('','en/')
+    research = 'https://alexanderilinskii.github.io/research/'+t('ru/','')
     summary = t('В Bizapps разрабатываю поиск по документам и рабочим чатам. Ещё я создал Planvane — планировщик, который превращает речь в задачи прямо на телефоне.',
                 'At Bizapps I build search across documents and team chats. I also created Planvane, a planner that turns speech into tasks right on your phone.')
     title = name+' — Senior ML Engineer'
