@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Александр Ильинский", "alternateName": "Alexander Ilinskii", "url": "https://alexanderilinskii.github.io/dev/ru/", "image": "https://alexanderilinskii.github.io/dev/assets/portrait.jpg", "jobTitle": "Senior ML Engineer", "sameAs": ["https://github.com/alexanderilinskii", "https://www.linkedin.com/in/alexander-ilinskii/", "https://alexanderilinskii.github.io/research/ru/"], "knowsAbout": ["Machine learning", "Information retrieval", "On-device AI", "Natural language processing"]}</script>
 <script>try{if(localStorage.getItem('dev-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 <script defer src="../assets/site.js"></script>
 </head>
 <body id="top">
@@ -65,7 +65,7 @@
   <section id="work" class="section">
     <div class="section-head">
       <h2>Избранные проекты</h2>
-      <span class="mono index" aria-hidden="true">01 — 03 <svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 14l7 7 7-7"/></svg></span>
+      <span class="mono index" aria-hidden="true">01 — 04 <svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 14l7 7 7-7"/></svg></span>
     </div>
     <article class="project" id="planvane">
       <div class="art planner" aria-hidden="true">
@@ -132,6 +132,30 @@
         <p class="stack">FastAPI · PostgreSQL · Redis Streams · Terraform</p>
         <div class="links"><a class="external " href="https://alexanderilinskii.github.io/research/ru/">Научная страница<svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
         <details><summary>Инженерное решение</summary><p>Семь сервисов обмениваются событиями через Redis Streams. Чтобы разобраться в конкретном ответе, сохраняю версии модели, промпта и правил в журнале событий. Перед запросом к модели шлюз маскирует персональные данные и проверяет бюджет.</p></details>
+      </div>
+    </article>
+    <article class="project" id="playpulse">
+      <div class="art pulse" role="img" aria-label="Вылеты в Stage Tour на PS5 упомянули 2 из 13 игроков и 1 из 9 критиков.">
+      <div class="report">
+        <div class="report-head">
+          <svg viewBox="0 0 32 26" fill="currentColor" aria-hidden="true"><path d="M6 0h8L8 26H0zm10 0 16 13L11 26l2-9 7-4-6-5z"/></svg>
+          playpulse <span>PS5</span>
+        </div>
+        <b>Stage Tour</b>
+        <div class="report-caption">Отзывы с упоминанием вылетов</div>
+        <div class="reviews"><span>Игроки</span><b>2 / 13</b>
+          <div class="segments"><i class="mention"></i><i class="mention"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="reviews"><span>Критики</span><b>1 / 9</b>
+          <div class="segments"><i class="mention"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+      <div class="about">
+        <p class="mono"><span>04</span> / Анализ отзывов об играх</p>
+        <h3>Playpulse</h3>
+        <p>Сделал каталог игр с поиском по отзывам на Metacritic. В разборе Stage Tour тестировщик может найти жалобы на вылеты на PS5, сверить цитаты и выгрузить план проверки для Jira.</p>
+        <p class="stack">MiniLM · Qwen3 · Node.js · SQLite</p>
+        <div class="links"><a class="external " href="https://playpulse-games.ruralbeech16.chatgpt.site/#catalog">Каталог игр<svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="external " href="https://playpulse-games.ruralbeech16.chatgpt.site/#qa/stage-tour/crash/PlayStation%205">Разбор для QA<svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="external " href="https://github.com/alexanderilinskii/playpulse">GitHub<svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+        <details><summary>Инженерное решение</summary><p>Я объединил поиск по ключевым словам BM25 и векторный поиск на базе MiniLM. Qwen3 0.6B отдельно отбирает фрагменты из отзывов игроков и рецензий критиков. Сервис повторно использует сводку, только если находит исходную цитату в текстах той же группы для той же платформы.</p></details>
       </div>
     </article>
   </section>

@@ -5,6 +5,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://alexanderilinskii.github.io/dev/"
 GITHUB = "https://github.com/alexanderilinskii"
+PLAYPULSE = "https://playpulse-games.ruralbeech16.chatgpt.site/"
 TELEGRAM = "https://t.me/ilinskiii"
 LINKEDIN = "https://www.linkedin.com/in/alexander-ilinskii/"
 
@@ -74,7 +75,7 @@ def render(lang, directory):
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 <script>try{{if(localStorage.getItem('dev-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch{{}}</script>
 <link rel="stylesheet" href="{base}assets/fonts/fonts.css">
-<link rel="stylesheet" href="{base}assets/site.css?v=2">
+<link rel="stylesheet" href="{base}assets/site.css?v=3">
 <script defer src="{base}assets/site.js"></script>
 </head>
 <body id="top">
@@ -116,7 +117,7 @@ def render(lang, directory):
   <section id="work" class="section">
     <div class="section-head">
       <h2>{t('Избранные проекты','Selected work')}</h2>
-      <span class="mono index" aria-hidden="true">01 — 03 {down}</span>
+      <span class="mono index" aria-hidden="true">01 — 04 {down}</span>
     </div>"""
 
     plan = f"""<div class="art planner" aria-hidden="true">
@@ -156,6 +157,27 @@ def render(lang, directory):
         <div class="line"><b>{t('Вопрос куратора','Mentor follow-up')}</b><span>{t('Кто может дать доступ?','Who can grant access?')}</span></div>
       </div>
     </div>"""
+    # Stage Tour on PS5, 17 Dec 2026. Each segment represents one review.
+    def reviews(label, mentions, total):
+        segments = '<i class="mention"></i>' * mentions + '<i></i>' * (total - mentions)
+        return f"""<div class="reviews"><span>{label}</span><b>{mentions} / {total}</b>
+          <div class="segments">{segments}</div></div>"""
+
+    crash_reports = t('Вылеты в Stage Tour на PS5 упомянули 2 из 13 игроков и 1 из 9 критиков.',
+                      'For Stage Tour on PS5, 2 of 13 player reviews and 1 of 9 critic reviews mentioned crashes.')
+    playpulse = f"""<div class="art pulse" role="img" aria-label="{crash_reports}">
+      <div class="report">
+        <div class="report-head">
+          <svg viewBox="0 0 32 26" fill="currentColor" aria-hidden="true"><path d="M6 0h8L8 26H0zm10 0 16 13L11 26l2-9 7-4-6-5z"/></svg>
+          playpulse <span>PS5</span>
+        </div>
+        <b>Stage Tour</b>
+        <div class="report-caption">{t('Отзывы с упоминанием вылетов','Reviews mentioning crashes')}</div>
+        {reviews(t('Игроки','Players'),2,13)}
+        {reviews(t('Критики','Critics'),1,9)}
+      </div>
+    </div>"""
+
     def project(n, title, area, art, description, stack, links, detail):
         return f"""
     <article class="project" id="{title.lower()}">
@@ -191,6 +213,14 @@ def render(lang, directory):
         link(research,t('Научная страница','Research profile')),
         t('Семь сервисов обмениваются событиями через Redis Streams. Чтобы разобраться в конкретном ответе, сохраняю версии модели, промпта и правил в журнале событий. Перед запросом к модели шлюз маскирует персональные данные и проверяет бюджет.',
           'Seven services exchange events through Redis Streams. I log the model, prompt and policy versions for each response so I can trace a decision. The gateway masks personal data and checks the budget before a model call.'))
+
+    page += project(4,'Playpulse',t('Анализ отзывов об играх','Game review analytics'),playpulse,
+        t('Сделал каталог игр с поиском по отзывам на Metacritic. В разборе Stage Tour тестировщик может найти жалобы на вылеты на PS5, сверить цитаты и выгрузить план проверки для Jira.',
+          'I built a game catalog that helps QA teams turn Metacritic reviews into test plans. For Stage Tour, testers can find reports of PS5 crashes, check the original quotes and export a CSV for Jira.'),
+        'MiniLM · Qwen3 · Node.js · SQLite',
+        link(PLAYPULSE+'#catalog',t('Каталог игр','Game catalog'))+link(PLAYPULSE+'#qa/stage-tour/crash/PlayStation%205',t('Разбор для QA','QA example'))+link(GITHUB+'/playpulse','GitHub'),
+        t('Я объединил поиск по ключевым словам BM25 и векторный поиск на базе MiniLM. Qwen3 0.6B отдельно отбирает фрагменты из отзывов игроков и рецензий критиков. Сервис повторно использует сводку, только если находит исходную цитату в текстах той же группы для той же платформы.',
+          'I combined BM25 keyword search with MiniLM vector search. Qwen3 0.6B selects excerpts from player and critic reviews separately. Before reusing a summary, Playpulse checks that the quote still appears in a review from the same group on the selected platform.'))
 
     methods = [
         (33,t('Ключевые слова','Keywords'),t('Правила ищут знакомые слова. Если автор формулирует ту же мысль иначе, идея часто попадает не в тот отдел.',
